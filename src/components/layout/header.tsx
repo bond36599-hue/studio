@@ -10,9 +10,9 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 
 const navLinks = [
-  { href: "#", label: "Dashboard" },
-  { href: "#", label: "Issues" },
-  { href: "#", label: "Leaderboard" },
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/issues", label: "Issues" },
+  { href: "/leaderboard", label: "Leaderboard" },
   { href: "#", label: "Our Mission" },
   { href: "#", label: "About Us" },
 ];
