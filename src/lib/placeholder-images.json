@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "Abstract network of interconnected nodes representing collaboration.",
+      "imageUrl": "https://images.unsplash.com/photo-1706597461613-9e1d816a3d78?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb2xsYWJvcmF0aW9uJTIwdGVjaG5vbG9neXxlbnwwfHx8fDE3NTg4NzQ0NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "collaboration technology"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Profile picture for a testimonial.",
+      "imageUrl": "https://images.unsplash.com/photo-1607073806996-6583a2833865?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9maWxlJTIwcGVyc29ufGVufDB8fHx8MTc1ODgxOTAzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "profile person"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "Profile picture for a testimonial.",
+      "imageUrl": "https://images.unsplash.com/photo-1610014197264-b8c410ac3fe2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwcm9maWxlJTIwcGVyc29ufGVufDB8fHx8MTc1ODgxOTAzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "profile person"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "Profile picture for a testimonial.",
+      "imageUrl": "https://images.unsplash.com/photo-1613145997970-db84a7975fbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwcm9maWxlJTIwcGVyc29ufGVufDB8fHx8MTc1ODgxOTAzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "profile person"
+    }
+  ]
 }
