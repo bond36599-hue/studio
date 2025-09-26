@@ -44,10 +44,10 @@ export function Header() {
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <div className="hidden sm:flex items-center space-x-2">
-             <Button variant="ghost" asChild>
+             <Button variant="ghost" className="rounded-full" asChild>
                 <Link href="#">Sign In</Link>
              </Button>
-             <Button asChild>
+             <Button className="rounded-full" asChild>
                 <Link href="#">Get Started</Link>
              </Button>
           </div>
@@ -79,10 +79,10 @@ export function Header() {
                 ))}
                 </div>
                 <div className="flex flex-col space-y-2 pt-6">
-                    <Button variant="outline" asChild>
+                    <Button variant="outline" className="rounded-full" asChild>
                         <Link href="#" onClick={() => setIsSheetOpen(false)}>Sign In</Link>
                     </Button>
-                    <Button asChild>
+                    <Button className="rounded-full" asChild>
                         <Link href="#" onClick={() => setIsSheetOpen(false)}>Get Started</Link>
                     </Button>
                 </div>
