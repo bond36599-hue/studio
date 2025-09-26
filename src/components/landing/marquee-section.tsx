@@ -20,16 +20,20 @@ const MarqueeItem = ({ text, icon }: { text: string, icon: React.ReactNode }) =>
 );
 
 export function MarqueeSection() {
-  const marqueeContent = [...contributors, ...contributors]; // Duplicate for seamless loop
-
   return (
     <section className="py-12 sm:py-16 bg-background overflow-hidden border-y">
         <div className="relative w-full overflow-hidden">
-            <div className="flex w-max animate-scroll hover:[animation-play-state:paused]">
-                {marqueeContent.map((item, index) => (
+            <div className="flex animate-scroll hover:[animation-play-state:paused]">
+                {contributors.map((item, index) => (
                     <div key={index} className="flex-shrink-0 px-4 flex items-center">
                         <MarqueeItem text={item.name} icon={item.icon} />
-                        {index < marqueeContent.length -1 && <span className="text-primary text-2xl">•</span>}
+                        {<span className="text-primary text-2xl">•</span>}
+                    </div>
+                ))}
+                 {contributors.map((item, index) => (
+                    <div key={`dup-${index}`} className="flex-shrink-0 px-4 flex items-center" aria-hidden="true">
+                        <MarqueeItem text={item.name} icon={item.icon} />
+                        {<span className="text-primary text-2xl">•</span>}
                     </div>
                 ))}
             </div>
