@@ -5,7 +5,7 @@ export function CallToAction() {
   return (
     <section id="cta" className="py-16 sm:py-24 bg-background">
       <div className="container px-4 md:px-6">
-        <div className="bg-primary text-primary-foreground rounded-lg p-8 md:p-12 text-center shadow-xl">
+        <div className="bg-primary text-primary-foreground rounded-3xl p-8 md:p-12 text-center shadow-xl">
           <h2 className="text-3xl font-bold font-headline sm:text-4xl">
             Ready to Make an Impact?
           </h2>

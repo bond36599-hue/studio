@@ -1,17 +1,21 @@
+import { Infinity, Brain, Scale, Languages, Beaker, Users, PenTool } from 'lucide-react';
+
 const contributors = [
-  "Mathematicians",
-  "Psychologists",
-  "Ethicists",
-  "Law Experts",
-  "Cognitive Experts",
-  "Linguists",
-  "Sociologists",
-  "Domain Specialists"
+  { name: "Mathematicians", icon: <Infinity className="h-5 w-5" /> },
+  { name: "Psychologists", icon: <Brain className="h-5 w-5" /> },
+  { name: "Ethicists", icon: <Scale className="h-5 w-5" /> },
+  { name: "Law Experts", icon: <Scale className="h-5 w-5" /> },
+  { name: "Cognitive Experts", icon: <Brain className="h-5 w-5" /> },
+  { name: "Linguists", icon: <Languages className="h-5 w-5" /> },
+  { name: "Sociologists", icon: <Users className="h-5 w-5" /> },
+  { name: "Domain Specialists", icon: <Beaker className="h-5 w-5" /> },
+  { name: "Designers", icon: <PenTool className="h-5 w-5" /> }
 ];
 
-const MarqueeItem = ({ text }: { text: string }) => (
-    <div className="flex-shrink-0 px-8 py-3 text-2xl font-semibold font-headline text-center rounded-full border-2 border-primary/20 bg-primary/5 text-primary whitespace-nowrap">
-      {text}
+const MarqueeItem = ({ text, icon }: { text: string, icon: React.ReactNode }) => (
+    <div className="flex-shrink-0 flex items-center gap-2 px-6 py-3 text-lg font-medium text-foreground/80 whitespace-nowrap">
+      {icon}
+      <span className="font-bold">{text}</span>
     </div>
 );
 
@@ -19,12 +23,13 @@ export function MarqueeSection() {
   const marqueeContent = [...contributors, ...contributors]; // Duplicate for seamless loop
 
   return (
-    <section className="py-12 sm:py-16 bg-background overflow-hidden">
+    <section className="py-12 sm:py-16 bg-background overflow-hidden border-y">
         <div className="relative w-full overflow-hidden">
             <div className="flex w-max animate-scroll hover:[animation-play-state:paused]">
                 {marqueeContent.map((item, index) => (
-                    <div key={index} className="flex-shrink-0 px-4">
-                        <MarqueeItem text={item} />
+                    <div key={index} className="flex-shrink-0 px-4 flex items-center">
+                        <MarqueeItem text={item.name} icon={item.icon} />
+                        {index < marqueeContent.length -1 && <span className="text-primary text-2xl">•</span>}
                     </div>
                 ))}
             </div>
