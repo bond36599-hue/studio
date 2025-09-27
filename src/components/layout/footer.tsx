@@ -30,15 +30,15 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-3">
           <div className="flex flex-col gap-3">
             <h4 className="font-semibold font-headline">Platform</h4>
-            <Link href="#" className="text-muted-foreground hover:text-foreground">Dashboard</Link>
-            <Link href="#" className="text-muted-foreground hover:text-foreground">Issues</Link>
-            <Link href="#" className="text-muted-foreground hover:text-foreground">Leaderboard</Link>
+            <Link href="/dashboard" className="text-muted-foreground hover:text-foreground">Dashboard</Link>
+            <Link href="/issues" className="text-muted-foreground hover:text-foreground">Issues</Link>
+            <Link href="/leaderboard" className="text-muted-foreground hover:text-foreground">Leaderboard</Link>
           </div>
           <div className="flex flex-col gap-3">
             <h4 className="font-semibold font-headline">Company</h4>
             <Link href="#" className="text-muted-foreground hover:text-foreground">About Us</Link>
             <Link href="#" className="text-muted-foreground hover:text-foreground">Our Mission</Link>
-            <Link href="#" className="text-muted-foreground hover:text-foreground">Careers</Link>
+            <Link href="#" className="text-muted-foreground hover:text-foreground">Suggest Feature</Link>
           </div>
           <div className="flex flex-col gap-3">
             <h4 className="font-semibold font-headline">Legal</h4>
