@@ -13,10 +13,10 @@ export function CallToAction() {
             Join a community of innovators, thinkers, and experts dedicated to building better AI. Your unique perspective is needed.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button size="lg" variant="secondary" asChild className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90">
+            <Button size="lg" variant="secondary" asChild className="bg-primary-foreground text-primary hover:bg-primary-foreground/90">
               <Link href="#">Start Contributing</Link>
             </Button>
-            <Button size="lg" variant="outline" asChild className="rounded-full border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
+            <Button size="lg" variant="outline" asChild className="border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
               <Link href="#">Register Your Organization</Link>
             </Button>
           </div>
