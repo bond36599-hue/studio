@@ -48,7 +48,7 @@ export function Header() {
                 <Link href="#">Sign In</Link>
              </Button>
              <Button asChild>
-                <Link href="#">Get Started</Link>
+                <Link href="/get-started">Get Started</Link>
              </Button>
           </div>
           <div className="w-8" />
@@ -83,7 +83,7 @@ export function Header() {
                         <Link href="#" onClick={() => setIsSheetOpen(false)}>Sign In</Link>
                     </Button>
                     <Button asChild>
-                        <Link href="#" onClick={() => setIsSheetOpen(false)}>Get Started</Link>
+                        <Link href="/get-started" onClick={() => setIsSheetOpen(false)}>Get Started</Link>
                     </Button>
                 </div>
               </div>
