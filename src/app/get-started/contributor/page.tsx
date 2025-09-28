@@ -59,24 +59,17 @@ const recentActivity = [
     icon: <CheckCircle className="w-5 h-5 text-green-500" />,
   },
   {
-    title: 'Dataset Annotation - Medical',
-    org: 'HealthAI',
-    status: 'In Progress',
-    points: 180,
-    icon: <Clock className="w-5 h-5 text-blue-500" />,
-  },
-  {
-    title: 'Ethics Review - Facial Recognition',
-    org: 'FairTech',
-    status: 'Submitted',
-    points: 300,
-    icon: <Star className="w-5 h-5 text-yellow-500" />,
-  },
-   {
     title: 'Natural Language Processing Model Validation',
     org: 'LinguaTech',
     status: 'Completed',
     points: 400,
+    icon: <CheckCircle className="w-5 h-5 text-green-500" />,
+  },
+  {
+    title: 'Dataset Annotation - Medical',
+    org: 'HealthAI',
+    status: 'Completed',
+    points: 180,
     icon: <CheckCircle className="w-5 h-5 text-green-500" />,
   },
 ];
