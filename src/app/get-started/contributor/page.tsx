@@ -162,7 +162,7 @@ export default function ContributorDemoPage() {
                         </div>
                         <div className="absolute top-[-1.5rem] left-0 flex" style={{ width: '100%' }}>
                             {monthLabels.map(({ month, index }) => (
-                                <div key={month} className="text-xs text-muted-foreground" style={{ position: 'absolute', left: `${(index / 365) * 100}%` }}>
+                                <div key={`${month}-${index}`} className="text-xs text-muted-foreground" style={{ position: 'absolute', left: `${(index / 365) * 100}%` }}>
                                     {month}
                                 </div>
                             ))}
@@ -323,5 +323,3 @@ export default function ContributorDemoPage() {
     </>
   );
 }
-
-    
