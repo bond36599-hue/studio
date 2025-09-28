@@ -95,27 +95,42 @@ export default function ContributorDemoPage() {
         sessionStorage.setItem('hasSeenTourPrompt', 'true');
     }
     
+    const today = new Date();
     const data = Array.from({ length: 365 }, (_, i) => {
-        const date = new Date();
+        const date = new Date(today);
         date.setDate(date.getDate() - i);
-        const contributions = Math.random() > 0.3 ? Math.floor(Math.random() * 10) : 0;
+        const contributions = Math.random() > 0.3 ? Math.floor(Math.random() * 10) + 1 : 0;
         return { date: date.toISOString().split('T')[0], count: contributions };
     }).reverse();
     setContributionData(data);
 
-    const getMonthLabels = (data: { date: string; count: number; }[]) => {
+    const getMonthLabels = (startDate: Date) => {
         const labels: { month: string; index: number; }[] = [];
-        let lastMonth = -1;
-        data.forEach((day, index) => {
-            const month = new Date(day.date).getMonth();
-            if(month !== lastMonth) {
-                labels.push({ month: monthNames[month], index });
-                lastMonth = month;
-            }
-        });
+        const monthTracker: {[key: string]: boolean} = {};
+        let weekIndex = 0;
+
+        for (let i = 0; i < 53; i++) {
+          const date = new Date(startDate);
+          date.setDate(date.getDate() + (i * 7));
+          const month = date.getMonth();
+          const year = date.getFullYear();
+          const monthKey = `${year}-${month}`;
+
+          if (!monthTracker[monthKey]) {
+            labels.push({ month: monthNames[month], index: weekIndex });
+            monthTracker[monthKey] = true;
+          }
+          weekIndex++;
+        }
         return labels;
     }
-    setMonthLabels(getMonthLabels(data));
+
+    const dayOfYear = (date: Date) => (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(date.getFullYear(), 0, 0)) / 24 / 60 / 60 / 1000;
+    const dayIndex = dayOfYear(new Date());
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - 364 - (startDate.getDay()));
+    
+    setMonthLabels(getMonthLabels(startDate));
 
   }, []);
 
@@ -140,14 +155,21 @@ export default function ContributorDemoPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="relative">
+                         <div className="flex gap-x-2.5 text-xs text-muted-foreground mb-2">
+                           {monthLabels.map(({ month, index }) => (
+                                <div key={`${month}-${index}`} style={{ minWidth: `${(4*14)}px`}}>
+                                    {month}
+                                 </div>
+                           ))}
+                        </div>
                         <div className="grid grid-flow-col grid-rows-7 gap-1">
                              <TooltipProvider>
                                 {contributionData.map(({ date, count }) => (
                                     <Tooltip key={date}>
                                     <TooltipTrigger asChild>
                                         <div
-                                        className="w-4 h-4 rounded-sm"
-                                        style={{ backgroundColor: `hsla(var(--primary), ${count > 0 ? 0.2 + (count / 10) * 0.8 : 0.05})` }}
+                                        className="w-3.5 h-3.5 rounded-sm"
+                                        style={{ backgroundColor: `hsla(var(--primary), ${count > 0 ? 0.2 + (count / 12) * 0.8 : 0.05})` }}
                                         />
                                     </TooltipTrigger>
                                     <TooltipContent>
@@ -156,13 +178,6 @@ export default function ContributorDemoPage() {
                                     </Tooltip>
                                 ))}
                             </TooltipProvider>
-                        </div>
-                        <div className="absolute top-[-1.5rem] left-0 flex" style={{ width: '100%' }}>
-                            {monthLabels.map(({ month, index }) => (
-                                <div key={`${month}-${index}`} className="text-xs text-muted-foreground" style={{ position: 'absolute', left: `${(index / 365) * 100}%` }}>
-                                    {month}
-                                </div>
-                            ))}
                         </div>
                     </div>
                 </CardContent>
