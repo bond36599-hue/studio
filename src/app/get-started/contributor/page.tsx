@@ -50,28 +50,6 @@ const user = {
   contributions: 42,
 };
 
-const contributionData = Array.from({ length: 365 }, (_, i) => {
-  const date = new Date();
-  date.setDate(date.getDate() - i);
-  const contributions = Math.random() > 0.3 ? Math.floor(Math.random() * 10) : 0;
-  return { date: date.toISOString().split('T')[0], count: contributions };
-}).reverse();
-
-const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-const getMonthLabels = () => {
-    const labels = [];
-    let lastMonth = -1;
-    contributionData.forEach((day, index) => {
-        const month = new Date(day.date).getMonth();
-        if(month !== lastMonth) {
-            labels.push({ month: monthNames[month], index });
-            lastMonth = month;
-        }
-    });
-    return labels;
-}
-
 const recentActivity = [
   {
     title: 'AI Bias Assessment',
@@ -110,10 +88,11 @@ const issues = [
     { title: "Validate Mathematical Proofs in a Theorem Solver", org: "ProofWorks", points: 600, tags: ["Mathematics", "Expert"] },
 ];
 
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default function ContributorDemoPage() {
-  const avatarImage = PlaceHolderImages.find((p) => p.id === user.avatarId);
-  const monthLabels = getMonthLabels();
+  const [contributionData, setContributionData] = useState<{ date: string; count: number; }[]>([]);
+  const [monthLabels, setMonthLabels] = useState<{ month: string; index: number; }[]>([]);
   const [showTourDialog, setShowTourDialog] = useState(false);
 
   useEffect(() => {
@@ -122,7 +101,32 @@ export default function ContributorDemoPage() {
         setShowTourDialog(true);
         sessionStorage.setItem('hasSeenTourPrompt', 'true');
     }
+    
+    const data = Array.from({ length: 365 }, (_, i) => {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+        const contributions = Math.random() > 0.3 ? Math.floor(Math.random() * 10) : 0;
+        return { date: date.toISOString().split('T')[0], count: contributions };
+    }).reverse();
+    setContributionData(data);
+
+    const getMonthLabels = (data: { date: string; count: number; }[]) => {
+        const labels: { month: string; index: number; }[] = [];
+        let lastMonth = -1;
+        data.forEach((day, index) => {
+            const month = new Date(day.date).getMonth();
+            if(month !== lastMonth) {
+                labels.push({ month: monthNames[month], index });
+                lastMonth = month;
+            }
+        });
+        return labels;
+    }
+    setMonthLabels(getMonthLabels(data));
+
   }, []);
+
+  const avatarImage = PlaceHolderImages.find((p) => p.id === user.avatarId);
 
   return (
     <>
