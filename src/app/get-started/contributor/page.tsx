@@ -290,16 +290,6 @@ export default function ContributorDemoPage() {
                     </div>
                 </CardContent>
              </Card>
-             
-            {/* CTA */}
-            <Card className="bg-primary text-primary-foreground">
-                 <CardContent className="pt-6 text-center">
-                    <Award className="w-12 h-12 mx-auto mb-2 opacity-80" />
-                    <h3 className="text-lg font-bold">Start Making an Impact</h3>
-                    <p className="text-sm opacity-80 mb-4">Create your profile to begin contributing and earning points.</p>
-                    <Button variant="secondary" className="w-full bg-primary-foreground text-primary hover:bg-primary-foreground/90">Create Your Profile</Button>
-                 </CardContent>
-            </Card>
           </div>
         </div>
       </div>
