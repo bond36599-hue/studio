@@ -81,11 +81,8 @@ const issues = [
     { title: "Validate Mathematical Proofs in a Theorem Solver", org: "ProofWorks", points: 600, tags: ["Mathematics", "Expert"] },
 ];
 
-const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
 export default function ContributorDemoPage() {
   const [contributionData, setContributionData] = useState<{ date: string; count: number; }[]>([]);
-  const [monthLabels, setMonthLabels] = useState<{ month: string; index: number; }[]>([]);
   const [showTourDialog, setShowTourDialog] = useState(false);
 
   useEffect(() => {
@@ -103,34 +100,6 @@ export default function ContributorDemoPage() {
         return { date: date.toISOString().split('T')[0], count: contributions };
     }).reverse();
     setContributionData(data);
-
-    const getMonthLabels = (startDate: Date) => {
-        const labels: { month: string; index: number; }[] = [];
-        const monthTracker: {[key: string]: boolean} = {};
-        let weekIndex = 0;
-
-        for (let i = 0; i < 53; i++) {
-          const date = new Date(startDate);
-          date.setDate(date.getDate() + (i * 7));
-          const month = date.getMonth();
-          const year = date.getFullYear();
-          const monthKey = `${year}-${month}`;
-
-          if (!monthTracker[monthKey]) {
-            labels.push({ month: monthNames[month], index: weekIndex });
-            monthTracker[monthKey] = true;
-          }
-          weekIndex++;
-        }
-        return labels;
-    }
-
-    const dayOfYear = (date: Date) => (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(date.getFullYear(), 0, 0)) / 24 / 60 / 60 / 1000;
-    const dayIndex = dayOfYear(new Date());
-    const startDate = new Date();
-    startDate.setDate(startDate.getDate() - 364 - (startDate.getDay()));
-    
-    setMonthLabels(getMonthLabels(startDate));
 
   }, []);
 
@@ -155,13 +124,6 @@ export default function ContributorDemoPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="relative">
-                         <div className="flex gap-x-2.5 text-xs text-muted-foreground mb-2">
-                           {monthLabels.map(({ month, index }) => (
-                                <div key={`${month}-${index}`} style={{ minWidth: `${(4*14)}px`}}>
-                                    {month}
-                                 </div>
-                           ))}
-                        </div>
                         <div className="grid grid-flow-col grid-rows-7 gap-1">
                              <TooltipProvider>
                                 {contributionData.map(({ date, count }) => (
